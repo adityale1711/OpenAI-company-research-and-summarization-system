@@ -93,3 +93,63 @@ class OpenAIServiceConfig:
     TOP_P: float                        # Nucleus sampling (diversity control)
     FREQUENCY_PENALTY: float            # Penalty for repetitive content
     PRESENCE_PENALTY: float             # Penalty for staying on same topics
+
+
+@dataclass
+class RAGServiceConfig:
+    """
+    Configuration dataclass for RAG (Retrieval-Augmented Generation) service integration.
+
+    This class encapsulates all configuration parameters required for RAG operations,
+    including vector database settings, embedding configurations, document processing,
+    and retrieval parameters.
+
+    Attributes:
+        Vector Database Configuration:
+            VECTOR_DB_TYPE (str): Type of vector database to use ('chroma' or 'faiss').
+            VECTOR_DB_PATH (str): Path to store vector database files.
+            COLLECTION_NAME (str): Name of the vector collection/index.
+
+        Embedding Configuration:
+            EMBEDDING_MODEL (str): OpenAI embedding model identifier.
+            EMBEDDING_API_KEY (str): OpenAI API key for embeddings (can be same as main API key).
+
+        Document Processing:
+            CHUNK_SIZE (int): Size of text chunks for document processing.
+            CHUNK_OVERLAP (int): Overlap between consecutive chunks.
+            KNOWLEDGE_BASE_PATH (str): Path to knowledge base documents.
+
+        Retrieval Settings:
+            RETRIEVAL_TOP_K (int): Number of top similar documents to retrieve.
+            SIMILARITY_THRESHOLD (float): Minimum similarity score for retrieval.
+            ENABLE_RAG (bool): Flag to enable/disable RAG functionality.
+
+        Advanced Settings:
+            RERANK_RESULTS (bool): Whether to rerank retrieved results.
+            MAX_CONTEXT_LENGTH (int): Maximum length of retrieved context.
+            USE_METADATA_FILTERING (bool): Whether to use metadata for filtering.
+    """
+
+    # Vector database configuration
+    VECTOR_DB_TYPE: str                 # Type of vector database ('chroma' or 'faiss')
+    VECTOR_DB_PATH: str                 # Path to store vector database files
+    COLLECTION_NAME: str                # Name of the vector collection/index
+
+    # Embedding configuration
+    EMBEDDING_MODEL: str                # OpenAI embedding model identifier
+    EMBEDDING_API_KEY: str              # OpenAI API key for embeddings (can be same as main API key)
+
+    # Document processing settings
+    CHUNK_SIZE: int                     # Size of text chunks for processing
+    CHUNK_OVERLAP: int                  # Overlap between consecutive chunks
+    KNOWLEDGE_BASE_PATH: str            # Path to knowledge base documents
+
+    # Retrieval settings
+    RETRIEVAL_TOP_K: int                # Number of top similar documents to retrieve
+    SIMILARITY_THRESHOLD: float         # Minimum similarity score for retrieval
+    ENABLE_RAG: bool                    # Flag to enable/disable RAG functionality
+
+    # Advanced settings
+    RERANK_RESULTS: bool                # Whether to rerank retrieved results
+    MAX_CONTEXT_LENGTH: int             # Maximum length of retrieved context
+    USE_METADATA_FILTERING: bool        # Whether to use metadata for filtering

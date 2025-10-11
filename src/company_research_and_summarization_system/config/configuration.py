@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from src.company_research_and_summarization_system.entity.config_entity import (GoogleSheetsServiceConfig,
-                                                                                OpenAIServiceConfig)
+                                                                                OpenAIServiceConfig, RAGServiceConfig)
 
 
 class ConfigurationManager:
@@ -127,3 +127,66 @@ class ConfigurationManager:
         )
 
         return openai_service_config
+
+    def get_rag_service_config(self) -> RAGServiceConfig:
+        """
+        Get the configuration for RAG (Retrieval-Augmented Generation) service.
+
+        Creates and returns a configuration object containing all necessary
+        parameters for RAG operations including vector database settings,
+        embedding configuration, and retrieval parameters.
+
+        Returns:
+            RAGServiceConfig: Configuration object for RAG service
+                containing all RAG-related configuration parameters.
+
+        Environment Variables Used:
+            Vector Database:
+                - VECTOR_DB_TYPE: Type of vector database ('chroma' or 'faiss')
+                - VECTOR_DB_PATH: Path to vector database storage
+                - COLLECTION_NAME: Name of the vector collection
+
+            Embedding:
+                - EMBEDDING_MODEL: OpenAI embedding model identifier
+                - EMBEDDING_API_KEY: OpenAI API key for embeddings
+
+            Document Processing:
+                - CHUNK_SIZE: Size of text chunks for processing
+                - CHUNK_OVERLAP: Overlap between consecutive chunks
+                - KNOWLEDGE_BASE_PATH: Path to knowledge base documents
+
+            Retrieval:
+                - RETRIEVAL_TOP_K: Number of top documents to retrieve
+                - SIMILARITY_THRESHOLD: Minimum similarity score threshold
+                - ENABLE_RAG: Enable/disable RAG functionality
+                - RERANK_RESULTS: Whether to rerank retrieved results
+                - MAX_CONTEXT_LENGTH: Maximum length of retrieved context
+                - USE_METADATA_FILTERING: Use metadata for filtering results
+        """
+        rag_service_config = RAGServiceConfig(
+            # Vector database configuration
+            VECTOR_DB_TYPE=os.getenv('VECTOR_DB_TYPE', 'chroma'),
+            VECTOR_DB_PATH=os.getenv('VECTOR_DB_PATH', './vector_db'),
+            COLLECTION_NAME=os.getenv('COLLECTION_NAME', 'company_research'),
+
+            # Embedding configuration
+            EMBEDDING_MODEL=os.getenv('EMBEDDING_MODEL', 'text-embedding-3-small'),
+            EMBEDDING_API_KEY=os.getenv('EMBEDDING_API_KEY', os.getenv('OPENAI_API_KEY')),
+
+            # Document processing settings
+            CHUNK_SIZE=int(os.getenv('CHUNK_SIZE', '1000')),
+            CHUNK_OVERLAP=int(os.getenv('CHUNK_OVERLAP', '200')),
+            KNOWLEDGE_BASE_PATH=os.getenv('KNOWLEDGE_BASE_PATH', './knowledge_base'),
+
+            # Retrieval settings
+            RETRIEVAL_TOP_K=int(os.getenv('RETRIEVAL_TOP_K', '5')),
+            SIMILARITY_THRESHOLD=float(os.getenv('SIMILARITY_THRESHOLD', '0.75')),
+            ENABLE_RAG=os.getenv('ENABLE_RAG', 'false').lower() == 'true',
+
+            # Advanced settings
+            RERANK_RESULTS=os.getenv('RERANK_RESULTS', 'false').lower() == 'true',
+            MAX_CONTEXT_LENGTH=int(os.getenv('MAX_CONTEXT_LENGTH', '4000')),
+            USE_METADATA_FILTERING=os.getenv('USE_METADATA_FILTERING', 'false').lower() == 'true'
+        )
+
+        return rag_service_config
